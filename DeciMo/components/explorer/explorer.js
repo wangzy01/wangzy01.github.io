@@ -257,7 +257,7 @@
     var t = [];
     if (q.query === 'O' && q.fam === 'in' && q.dStr === '0.20' && q.hNom === 1) t.push('reference question');
     if (q.query === 'O' && q.fam === 'out' && q.dStr === MAIN_EXIT[m.ds] && q.hNom === 1) t.push('main exit question');
-    if (q.query === 'VR' || q.dStr === '0.75') t.push('held out from training');
+    if (q.query === 'VR' || q.dStr === '0.75') t.push('held-out question');
     return t.join(', ');
   }
   function objName(q) { return q.query === 'VR' ? 'the virtual object' : 'the robot'; }
@@ -1044,7 +1044,7 @@
     this.buildGrid(gw);
     var gl = h('div', 'dmfx-glegend', gw);
     var l1 = h('span', null, gl); h('span', 'dmfx-sq', l1); h('span', null, l1, 'asked in this window');
-    var l2 = h('span', null, gl); h('span', 'dmfx-sq ho', l2); h('span', null, l2, 'held out from training');
+    var l2 = h('span', null, gl); h('span', 'dmfx-sq ho', l2); h('span', null, l2, 'held-out question');
     var l3 = h('span', null, gl); h('span', 'dmfx-sq ev', l3); h('span', null, l3, 'event recorded within h');
     var l4 = h('span', null, gl); h('span', 'dmfx-sq off', l4); h('span', null, l4, 'not asked');
     ui.tip = h('div', 'dmfx-tip', gw);
@@ -1196,7 +1196,7 @@
         var mm = m.byKey[k];
         return mm.label + ' ' + mm.count[q.i] + '/' + mm.K;
       }).join(' · '));
-      if (isHeldOut(r, c)) lines.push('Held out from training and model selection.');
+      if (isHeldOut(r, c)) lines.push('Held out from explicit event supervision and model selection.');
     }
     return { head: head, lines: lines };
   };

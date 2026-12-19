@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Decision-Ready Human Motion Forecasting: Calibrated, Robot-Responsive Futures Within One Perception Cycle</title>
-  <meta name="description" content="Decision-ready human motion forecasting: DAVE-Motion (Delivery, Accuracy, and Value Evaluation of Human Motion Forecasts for Robots in Shared Spaces), a protocol that scores the delivery, accuracy, and decision value of forecasts for robots that share space with people, and DeciMo, a Decision-ready Motion forecaster that trains the set the robot reads, as the robot reads it, and delivers 50 futures within one frame.">
+  <meta name="description" content="DeciMo forecasts human motion in one pass. Explore how one set of 50 futures predicts when a person will enter or leave a robot’s warning zone.">
   <meta name="keywords" content="human motion forecasting, robots sharing space with people, decision-ready forecasting, forecast value, proper scoring rules, one-step generation, stochastic prediction, DAVE-Motion, DeciMo">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,10 +69,10 @@
 <!-- ================================================================== hero: title, authors, teaser, key numbers -->
 <section class="hero" id="top" aria-labelledby="page-title">
   <div class="wrap hero-in">
-    <p class="status"><i aria-hidden="true"></i>Under review</p>
+    <p class="status"><i aria-hidden="true"></i>2026</p>
     <h1 class="title" id="page-title">Decision-Ready Human Motion Forecasting: Calibrated, Robot-Responsive Futures Within One Perception Cycle</h1>
-    <p class="takeaway">A robot acts on how many of the forecast futures come within a warning distance, and when, not on the one future closest to what happened.</p>
-    <p class="contrib"><b class="nb">DAVE-Motion</b> (Delivery, Accuracy, and Value Evaluation of Human Motion Forecasts for Robots in Shared Spaces) scores the delivery, accuracy, and decision value of forecasts at every precaution cost. <b>DeciMo</b>, a Decision-ready Motion forecaster, trains the set the robot reads, as the robot reads it, and delivers 50 futures within one frame.</p>
+    <p class="takeaway">Will a person cross the robot&rsquo;s warning boundary, and when? DeciMo answers both questions from one set of predicted motions.</p>
+    <p class="contrib"><b class="nb">DAVE-Motion</b> measures latency, motion accuracy, and the value of forecasts for robot decisions. On HARPER, <b>DeciMo</b> delivers 50 whole-body futures and 48 event readouts in 11.5&nbsp;ms at the 95th percentile on an RTX&nbsp;4090, within a 33.3&nbsp;ms frame.</p>
     <div class="byline">
       <div class="byline-top">
         <p class="authors">Ziyi Wang<sup>1</sup>, Xinshun Wang<sup>1</sup>, Linyi Jiang<sup>2</sup>, Yangting Lin<sup>1</sup>, Xiangtai Li<sup>3</sup>, Ming-Hsuan Yang<sup>4</sup>, Mengyuan Liu<sup>1,&dagger;</sup></p>
@@ -83,7 +83,7 @@
           <span><sup>4</sup>University of California at Merced, Merced, CA, USA &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding author</span></p>
       </div>
       <div class="actions">
-        <span class="btn btn-off" role="link" aria-disabled="true">Paper (arXiv)</span>
+        <a class="btn" style="border: 1px solid var(--line-2); background: #fff; color: var(--navy)" href="#abstract">Abstract</a>
         <a class="btn btn-solid" href="https://github.com/wangzy01/DeciMo">Code on GitHub</a>
       </div>
     </div>
@@ -106,7 +106,7 @@
     </div>
     <figcaption class="wrap teaser-cap"><span class="cap-in">
       <span class="fkey"><span><i class="sw h"></i>last observed</span><span><i class="sw r"></i>recorded future</span><span class="lead-in">Every colored skeleton is one forecast future:</span><span><i class="sw y"></i>enters 0.2&nbsp;m within 1&nbsp;s</span><span><i class="sw n"></i>does not</span></span>
-      <b>What a forecast is scored for.</b> On a HARPER window, the closest futures of DeciMo and CoMusion are almost equally close to what happened (best-of-<i>K</i> error 0.13 and 0.14&nbsp;m), but 38 of the 50 futures of DeciMo enter the warning distance against 4 of CoMusion&rsquo;s. A robot whose precaution costs a fifth of the loss it avoids (&alpha;&nbsp;=&nbsp;0.2, the top of the precaution band) therefore slows down early with DeciMo and stops late with CoMusion. The person came within 0.2&nbsp;m after 0.43&nbsp;s.
+      <b>What a forecast is scored for.</b> On a HARPER window, the closest futures of DeciMo and CoMusion are almost equally close to what happened (best-of-<i>K</i> error 0.13 and 0.14&nbsp;m), but 38 of the 50 futures of DeciMo enter the warning distance against 4 of CoMusion&rsquo;s. At a precaution cost of one fifth of the loss avoided (&alpha;&nbsp;=&nbsp;0.2), the decision rule triggers an earlier slowdown with DeciMo than with CoMusion. The person came within 0.2&nbsp;m after 0.43&nbsp;s.
     </span></figcaption>
   </figure>
   <div class="wrap">
@@ -121,7 +121,7 @@
       </div>
       <div class="stat" role="listitem">
         <b class="dmf"><span class="num">62.5</span><span class="unit">%</span></b>
-        <span class="lbl">fewer missed positive entry windows when DeciMo receives the robot history vs. zeroing it out on the same weights (2.0% vs. 5.2%)</span>
+        <span class="lbl">fewer missed entry windows with observed robot history at fixed weights and sampling noise (miss rate from 5.2% to 2.0%, rounded)</span>
       </div>
       <div class="stat" role="listitem">
         <b>&tau;&nbsp;=&nbsp;<span class="num" data-key="RANK.HARPER.HR.tauPBS">0.45</span></b>
@@ -262,7 +262,7 @@
         </div>
         <figcaption>
           <span class="fkey"><span><i class="sw h"></i>last observed</span><span><i class="sw r"></i>recorded future</span><span class="lead-in">Every colored skeleton and curve is one forecast future of DeciMo:</span><span><i class="sw y"></i>enters 0.2&nbsp;m within 1&nbsp;s</span><span><i class="sw n"></i>does not</span></span>
-          HARPER: the person and the quadruped walk toward each other. One call of DeciMo, six questions: within 0.2 or 0.5&nbsp;m, within 0.5 or 1&nbsp;s, while the robot holds its pose (O) or follows its executed motion (P/R), and for a retreating virtual object (VR, held out from training). Cell color: forecast probability.
+          HARPER: the person and the quadruped walk toward each other. One call of DeciMo, six questions: within 0.2 or 0.5&nbsp;m, within 0.5 or 1&nbsp;s, while the robot holds its pose (O) or follows its executed motion (P/R), and for a retreating virtual object (VR, held out from explicit event supervision and model selection). Cell color: forecast probability.
         </figcaption>
       </div>
     </figure>
@@ -291,7 +291,7 @@
 
     <div class="sub">
       <h3 class="sub-t"><span class="k">4.1</span>The robot history matters</h3>
-      <div class="prose"><p>People react to the robot, so the futures must change with its motion. On HARPER, moving from the strictly robot-free setup (H) to the full robot-conditioned DeciMo (H+R) lowers best-of-<i>K</i> ADE by <span class="num" data-key="TXT.HARPER.DMF.dADEpct.abs">11</span>% and cuts missed positive entry windows by <span class="num" data-key="TXT.HARPER.DMF.dMissPct.abs">66</span>% (from 5.8% to 2.0%), and DeciMo is the only forecaster across all four datasets that improves consistently in ADE, FDE, body ES, PBS, and missed positive windows under H+R. Controlled ablations isolating the robot history input confirm the same gain: zeroing out the robot history on the identical deployed weights lowers PBS from 0.867 to 0.810 and raises missed positive windows to 5.2% (a 62.5% reduction when the robot history is provided), while training from scratch across three seeds under identical robot-derived supervision improves PBS from 0.812 to 0.851 and cuts missed positive windows by 45%.</p></div>
+      <div class="prose"><p>On HARPER, moving from human history alone (H) to human and robot histories (H+R) reduces best-of-<i>K</i> ADE by <span class="num" data-key="TXT.HARPER.DMF.dADEpct.abs">11</span>% and missed positive entry windows by <span class="num" data-key="TXT.HARPER.DMF.dMissPct.abs">66</span>% (from 5.8% to 2.0%). On all four datasets, adding robot history improves ADE, FDE, body energy score, PBS, and miss rate.</p><p>With weights and sampling noise fixed, observed robot history raises PBS from 0.810 to 0.867 and lowers the miss rate from 5.2% to 2.0%. Across three training seeds with matched supervision, it raises mean PBS from 0.812 to 0.851 and reduces missed positive windows by 45%.</p></div>
       <div class="vtabs" id="vt-robot">
         <div class="tabbar">
           <span class="tabbar-l" id="vt-robot-l">Dataset</span>
@@ -438,7 +438,7 @@
   <div class="wrap">
     <header class="sec-hd">
       <div class="sec-hd-l"><p class="sec-n"><span class="n">06</span><span class="sec-n-t">Section</span></p><h2 class="sec-t" id="method-h">Method</h2></div>
-      <p class="sec-lead">DeciMo follows one principle: train the set the robot reads, as the robot reads it.</p>
+      <p class="sec-lead">DeciMo trains on the motion and crossing events the robot reads from the full set of futures.</p>
     </header>
 
     <div class="sub">
@@ -446,16 +446,16 @@
       <figure class="media fig w1120">
         <div class="card">
           <button type="button" class="zoom frame" aria-label="Enlarge the figure: overview of DeciMo">
-            <img src="assets/fig02_method.png" width="2240" height="859" loading="lazy" decoding="async"
-                 alt="Overview of DeciMo: a draft network and a refiner (SFGR) generate each future in one pass, a set head refines the K futures, and decision quantities are read against a query. Below, its three parts: one-pass generation, condition-consistent multi-future learning, and deployed-set training.">
-            <span class="zoom-badge" aria-hidden="true"><svg class="ico"><use href="#i-zoom"/></svg><span class="zt">Click to enlarge</span></span>
+            <img src="assets/fig02_method.png" width="3440" height="1824" loading="lazy" decoding="async"
+                 alt="DeciMo generates K human motion forecasts in one pass and refines them jointly. The robot reads entry and exit probabilities and first-event times from the same set.">
+            <span class="zoom-badge" style="position: static; display: flex; width: fit-content; margin: 6px auto 9px; gap: 6px" aria-hidden="true"><svg class="ico"><use href="#i-zoom"/></svg><span>Click to enlarge</span></span>
           </button>
         </div>
       </figure>
       <ol class="steps">
-        <li><b>One-pass generation.</b> DeciMo generates each future from its own noise in one network pass: a draft network trained with an average-velocity objective and with trajectory displacement consistency, which anchors its jump in direction and length to the futures recorded for the condition, followed by a refiner that repairs the draft against the history. The set is thus cheap to generate at deployment and inside the training loop.</li>
-        <li><b>Condition-consistent multi-future learning.</b> Each training history learns several futures. Borrowing them by pose alone would divide the robot&rsquo;s effect on every event probability of the training targets by the number of futures per history, an effect called condition dilution. DeciMo therefore borrows futures only from training windows recorded under a compatible condition, including where the robot is and how it moves, so that the set responds to the robot.</li>
-        <li><b>Deployed-set training.</b> Training generates whole sets exactly as at inference and fits them with proper scores on body motion and on entries and exits. On human&ndash;robot data, a set head with at most 0.87M parameters refines the <i>K</i> futures jointly.</li>
+        <li><b>One-pass generation.</b> The draft network generates the futures in parallel, each from its own noise sample. Trajectory displacement consistency guides the direction and length of the jump. The refiner restores the observed history after each stage.</li>
+        <li><b>Condition-consistent multi-future learning.</b> To preserve sensitivity to robot motion, DeciMo matches both human and robot histories when selecting alternative futures for distributional training.</li>
+        <li><b>Deployed-set training.</b> The set head jointly refines all <i>K</i> futures. Training uses energy scores for body motion and smooth features of distance, crossing events, and their timing.</li>
       </ol>
     </div>
 
@@ -494,10 +494,10 @@
       <div id="abstract">
         <h2>Abstract</h2>
         <!-- abstract:begin -->
-        <p class="abs-lede">Safety standards make robots sharing space with people plan for the worst case.</p>
+        <p class="abs-lede">A robot sharing space with people must predict whether and when someone will cross a warning boundary.</p>
         <details class="abs">
           <summary>Read the full abstract</summary>
-          <p>On HARPER, this calls for a precaution in 94% of the windows with a person outside 0.2&nbsp;m, but the person comes that close within 1&nbsp;s in only 15% of the flagged windows. Forecasts could spare them, but forecasters are designed and evaluated for their best sample, whereas a robot reads from the whole set the probability and timing of a person entering or leaving a warning distance. We call a forecaster decision-ready if, within one perception cycle, it delivers a set of futures whose entry and exit distributions are calibrated, sharp, and responsive to the robot. Our protocol, <span class="nb">DAVE-Motion</span>, scores delivery, accuracy, and decision value at every precaution cost. DeciMo, a Decision-ready Motion forecaster, targets these requirements directly by training the set the robot reads as the robot reads it: it generates each future in one pass, borrows training futures only from compatible robot states, and trains the delivered set with proper scoring rules on entries and exits to promote calibrated, sharp event probabilities. Across four robot platforms, it delivers 50 futures within one frame, with the lowest best-of-<i>K</i> ADE and the highest decision value on the reference question among eleven forecasters. On HARPER, it misses 2.0% of the positive entry windows at a false alarm rate of at most 10% (others: at least 5.3%), and with its weights fixed, removing the robot history lowers its decision value from 0.867 to 0.810.</p>
+          <p>Benchmarks often rank stochastic forecasters by their closest match to the recorded motion. Yet crossing probabilities depend on all predicted futures. We find that ranking forecasters by decision value can reverse this order. Our <span class="nb">DAVE-Motion</span> protocol measures latency, motion accuracy, and decision value across precaution costs. Matching by human pose alone can mix futures from incompatible robot states. Our forecaster, DeciMo, selects training targets using both human and robot histories. It generates whole-body futures in one pass. We train it to refine the set jointly using energy scores for motion, crossings, and their timing. One set yields entry and exit probabilities and first-event times across warning distances and horizons. Trained separately on four human–robot datasets, DeciMo ranks first among eleven forecasters in precaution-band skill for the reference entry question. On HARPER, it returns 50 futures and 48 event readouts in 11.5&nbsp;ms at the 95th percentile on an RTX&nbsp;4090. Within a 33.3&nbsp;ms frame budget, DeciMo scores 0.867 versus 0.780 for five-step CoMusion. With weights and sampling noise fixed, observed robot history raises DeciMo’s skill from 0.810 to 0.867.</p>
         </details>
         <!-- abstract:end -->
       </div>
@@ -505,17 +505,17 @@
         <h2>BibTeX</h2>
         <div class="bib-wrap">
           <button class="copy-btn" type="button" id="copy-bib" aria-label="Copy BibTeX"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
-<pre class="bibtex" id="bib-text">@article{wang2026decisionready,
+<pre class="bibtex" id="bib-text">@misc{wang2026decisionready,
   title   = {Decision-Ready Human Motion Forecasting: Calibrated, Robot-Responsive Futures Within One Perception Cycle},
   author  = {Wang, Ziyi and Wang, Xinshun and Jiang, Linyi and Lin, Yangting and Li, Xiangtai and Yang, Ming-Hsuan and Liu, Mengyuan},
-  journal = {Under review},
+  url     = {https://wangzy01.github.io/DeciMo/},
   year    = {2026}
 }</pre>
         </div>
       </div>
     </div>
     <div class="ftr-base">
-      <span>Under review.</span>
+      <span>DeciMo · 2026</span>
       <a href="#top"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>Back to the top</a>
     </div>
   </div>
