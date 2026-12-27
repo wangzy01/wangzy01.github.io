@@ -104,6 +104,40 @@ a:focus-visible {
   object-fit: contain;
 }
 
+/* Two real interaction frames, each beside its matching ContAff-Bind prediction. */
+.contact-pairs {
+  display: grid;
+  width: 160px;
+  max-width: 100%;
+  aspect-ratio: 160 / 148;
+  grid-template-columns: 68% 24%;
+  grid-template-rows: 48.5% 48.5%;
+  gap: 3% 8%;
+}
+
+.contact-pairs > img {
+  height: 100%;
+}
+
+.contact-pairs .grasp {
+  position: relative;
+  overflow: hidden;
+}
+
+.grasp img {
+  position: absolute;
+  width: 218%;
+  max-width: none;
+  max-height: none;
+  left: -13%;
+  top: -117%;
+}
+
+.grasp.pump img {
+  left: -87%;
+  top: -79%;
+}
+
 .paper-preview {
   display: block;
   width: 160px;

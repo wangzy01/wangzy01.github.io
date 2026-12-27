@@ -1,4 +1,11 @@
-# Homepage animated previews
+# Homepage publication previews
+
+## JIGAR and ContAff (2027)
+
+- JIGAR: [Jianian Gong et al., ICLR 2027](https://jianiangong.github.io/JIGAR/). `images/jigar-hammer.webp` is the [original render](https://jianiangong.github.io/JIGAR/assets/figures/showme_0486.webp) of [SHOWMe 0486](https://jianiangong.github.io/JIGAR/#showme_0486), a reconstructed hand and hammer. See [project and dataset credits](https://jianiangong.github.io/JIGAR/credits.html). No input photograph is redistributed.
+- ContAff: [Tianming Xu et al., AAAI 2027, Figure 4](https://arxiv.org/pdf/2612.33503#page=7). The two RGB images and two ContAff-Bind predictions in `images/contaff/` come from the [authors’ interactive examples](https://forroxy.github.io/ContAff/#examples), under `media/pairs/` with unchanged filenames. CSS frames the grasp in each photograph. The upper pair is A (body), the lower pair is B (pump); the full prediction maps are unmodified.
+
+## Motion previews
 
 These previews are derived from the authors' original project demonstrations. They are encoded as muted H.264 MP4 loops with JPEG posters for browser compatibility and reduced-motion display.
 
