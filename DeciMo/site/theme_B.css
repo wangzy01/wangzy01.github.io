@@ -98,26 +98,26 @@
 /* ================================================================================================ hero: light slate band */
 .theme-b .hero { background: radial-gradient(ellipse 70% 90% at 50% 0%, rgba(0, 114, 178, .07), rgba(0, 114, 178, 0) 70%),
   linear-gradient(180deg, var(--hero) 0%, var(--hero-2) 100%); color: var(--hero-text); }
-.theme-b .hero-in { display: flex; flex-direction: column; align-items: center; padding-top: var(--s7); padding-bottom: var(--s5); text-align: center; }
-.theme-b .status { display: inline-flex; align-items: center; gap: 8px; height: 28px; margin: 0 0 var(--s3); padding: 0 12px;
-  border: 1px solid var(--hero-line); border-radius: 999px; background: rgba(255, 255, 255, .7); color: var(--hero-text); font: 500 13px/1 var(--sans); }
-.theme-b .status i { width: 7px; height: 7px; border-radius: 999px; background: #E69F00; }
-.theme-b .title { max-width: 1040px; margin: 0 auto; color: var(--ink); font: 700 clamp(31px, 3.9vw, 52px)/1.08 var(--sans); letter-spacing: -.028em;
-  text-wrap: balance; }
-.theme-b .takeaway { max-width: 760px; margin: var(--s3) auto 0; color: var(--hero-text); font: 400 clamp(17px, 1.5vw, 20px)/1.5 var(--sans);
-  text-wrap: balance; }
-/* the two contributions by name, under the takeaway (round 13, 2026-10-23): DAVE-Motion first, then DeciMo */
-.theme-b .contrib { max-width: 860px; margin: var(--s2) auto 0; color: var(--hero-text); font: 400 15.5px/1.6 var(--sans);
-  text-wrap: balance; }
-.theme-b .contrib b { color: var(--ink); font-weight: 600; }
-.theme-b .byline { display: flex; flex-direction: column; align-items: center; margin-top: var(--s3); }
+.theme-b .hero-in { display: flex; flex-direction: column; align-items: center; padding-block: clamp(20px, 3vh, 36px) 24px; text-align: center; }
+.theme-b .status { margin: 0 0 12px; padding: 5px 13px; border: 1px solid var(--hero-line); border-radius: 999px;
+  background: rgba(255, 255, 255, .7); color: var(--blue-ink); font: 600 14px/1.25 var(--sans); }
+.theme-b .title { width: 100%; margin: 0; color: var(--ink); font: 700 clamp(30px, 3.7vw, 46px)/1.12 var(--sans);
+  letter-spacing: -.032em; text-wrap: balance; }
+.theme-b .title-detail { display: block; margin-top: 6px; font-size: clamp(21px, 2.32vw, 30px); line-height: 1.2; font-weight: 600;
+  color: #253951; letter-spacing: -.022em; }
+.theme-b .takeaway { margin: 13px 0 0; color: var(--hero-text); font: 400 17px/1.45 var(--sans); text-wrap: balance; }
+.theme-b .byline { display: flex; flex-direction: column; align-items: center; margin-top: 16px; }
 .theme-b .byline-top, .theme-b .byline-bot { display: contents; }
-.theme-b .authors { order: 1; margin: 0; color: var(--ink); font: 500 16.5px/1.5 var(--sans); }
+.theme-b .authors { margin: 0; color: var(--ink); font: 500 17px/1.55 var(--sans); text-wrap: balance; }
+.theme-b .authors span { white-space: nowrap; }
+.theme-b .authors a { color: var(--blue-ink); text-decoration: none; }
+.theme-b .authors a:hover, .theme-b .authors a:focus-visible { text-decoration: underline; }
 .theme-b .authors sup { color: var(--blue-ink); font-weight: 600; }
-.theme-b .affils { order: 2; max-width: 980px; margin: 6px auto 0; color: var(--hero-muted); font-size: 13.5px; line-height: 1.6; }
-.theme-b .affils span { display: block; }
+.theme-b .affils { max-width: 980px; margin: 7px auto 0; color: var(--hero-muted); font-size: 14px; line-height: 1.5; }
+.theme-b .affils > span { display: block; text-wrap: balance; }
+.theme-b .affil-extra::before { content: '·'; padding-inline: 4px 8px; }
 .theme-b .affils sup { color: var(--blue-ink); }
-.theme-b .actions { order: 3; justify-content: center; margin-top: var(--s3); }
+.theme-b .actions { justify-content: center; margin-top: 17px; }
 .theme-b .actions-note { display: none; }
 .theme-b .btn { border-radius: 10px; }
 .theme-b .btn-off { border: 1px solid #c5c9ce; background: #eef0f2; color: #565b61; }
@@ -244,16 +244,26 @@
   .theme-b .sec-hd { grid-template-columns: minmax(0, 1fr); }
   .theme-b .steps { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 860px) {
+  .theme-b .affil-extra { display: block; }
+  .theme-b .affil-extra::before { content: none; }
+}
+@media (max-width: 450px) {
+  /* The two columns of model names otherwise widen the page beyond the hero. */
+  .theme-b .vchart-tip.below .rows { display: block; }
+}
 @media (max-width: 640px) {
   .theme-b { --r: 14px; }
   .theme-b .brand b { font-size: 18px; }
-  .theme-b .hero-in { padding-top: var(--s6); padding-bottom: var(--s4); }
-  .theme-b .status { margin-bottom: var(--s2); }
-  .theme-b .takeaway { margin-top: var(--s2); }
-  .theme-b .contrib { margin-top: 12px; font-size: 14.5px; }
-  .theme-b .authors { font-size: 15.5px; }
-  .theme-b .affils { font-size: 13px; }
-  .theme-b .actions { gap: 8px; }
+  .theme-b .hero-in { padding-block: 18px 20px; }
+  .theme-b .status { margin-bottom: 12px; }
+  .theme-b .title { font-size: clamp(26px, 7vw, 32px); line-height: 1.1; }
+  .theme-b .title-detail { font-size: clamp(18px, 4.6vw, 21px); line-height: 1.22; }
+  .theme-b .takeaway { margin-top: 12px; font-size: 16px; line-height: 1.4; }
+  .theme-b .byline { margin-top: 13px; }
+  .theme-b .authors { font-size: 16px; }
+  .theme-b .affils { font-size: 13px; line-height: 1.43; }
+  .theme-b .actions { gap: 8px; margin-top: 14px; }
   .theme-b .teaser .card { border-radius: 12px; }
   .theme-b .stats { gap: 12px; }
   .theme-b .stat { padding: var(--s2); }
