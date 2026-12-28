@@ -6,10 +6,8 @@ The homepage is adapted from [Jon Barron's academic website template](https://gi
 - Upstream files: `index.html` and `stylesheet.css`.
 - Upstream README permits cloning the code for personal use.
 
-`index.html` reuses the upstream 800px outer table, profile table (63% / 37%), section-heading tables, and publication rows (20% image / 80% text). Ziyi Wang's existing biography, contact links, news, papers, images, reviewer service, and awards replace the template author's content. ICLR 2027 has been added to reviewer service.
+The page retains the template's profile, section and publication tables. Local styling in `homepage.css` widens the list for 16:9 research videos. Below 601px, the title spans both columns and the preview stays next to the citation. The portrait is framed in CSS. Screen-reader headings and pinch zoom are preserved.
 
-`stylesheet.css` is the upstream stylesheet with the yellow `span.highlight` rule removed and `font-display: swap` added so text remains readable while Lato loads. The profile and publication tables retain the upstream side-by-side layout on both desktop and mobile, with the original box sizing, normal line height, and 160px publication previews. There is no mobile breakpoint that stacks table cells. `homepage.css` contains original-photo portrait framing, video previews, and styling for the existing news and service/award lists; only those local lists have mobile-specific adjustments. The portrait is cropped at display time; `images/wzy.png` remains the original photo.
+`stylesheet.css` embeds Lato under the [SIL Open Font License](Lato-OFL.txt). `motion.js` starts muted playback for visible videos and keeps posters for reduced motion or blocked playback. See the [media credits](MEDIA_SOURCES.md).
 
-No upstream personal content, example-paper assets, analytics, or custom domain configuration is included.
-
-Publication text follows the upstream inline structure: a bold title span, author text, venue, and resource links separated by line breaks. The title span retains a level-3 heading role for screen readers. Titles, authors, venues, and links use the same 14px type and normal line height on desktop and mobile. `text-size-adjust: 100%` (including the WebKit-prefixed property) prevents automatic mobile text inflation; the viewport continues to allow normal user zoom.
+No upstream personal content, example papers, analytics, or custom domain configuration is included.

@@ -1,4 +1,24 @@
-# Homepage publication previews
+# Publication video credits
+
+The homepage uses silent video loops with still-image fallbacks. The linked papers, project sites and datasets are the sources of the research shown. The clips are edited for presentation; playback speed does not measure model throughput.
+
+- **JIGAR · ICLR** — [SHOWMe example 0486 and the JIGAR reconstruction](https://jianiangong.github.io/JIGAR/#showme_0486). The input image is from [SHOWMe](https://github.com/naver/showme), Anilkumar Swamy et al., ICCV Workshops 2023, © 2023 Naver Corporation / Inria centre at the University Grenoble Alpes. The photograph is cropped and reframed alongside a rotating render of the hand–object reconstruction. The adapted JIGAR preview and poster are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for noncommercial use. See [project credits](https://jianiangong.github.io/JIGAR/credits.html).
+- **ContAff · AAAI** — [Figures 1 and 4](https://arxiv.org/pdf/2612.33503). Crops of grasps and corresponding contact maps, including the ContAff-Bind predictions for the bottle and bowl.
+- **UniMotion · ECCV** — [Figures 1, 9 and 11](https://arxiv.org/pdf/2603.22282) and the [text-to-motion demo](https://wangzy01.github.io/UniMotion/#car-t2m). Sampled poses and video observations, caption excerpts and text-conditioned motion illustrate different tasks.
+- **SkeletonLLM · ICML** — [Handstand 000024](https://wangzy01.github.io/SkeletonLLM/assets/gifs/000024.gif) from the [project gallery](https://wangzy01.github.io/SkeletonLLM/). The left panel reprojects the 22 joints of the same [HumanML3D](https://github.com/EricGuo5513/HumanML3D) sequence ([data mirror](https://huggingface.co/datasets/NamYeongCho/HumanML3D_new)) with foot trails. The right panel reframes and brightens the original DrAction rendering. Both retain the same 130 frames at 20 fps.
+- **Lens Privacy Sealing · TIP** — [Figures 3 and 9](https://arxiv.org/pdf/2605.19578). The physical lens rig, before/after captures, and a separate rock–paper–scissors input with the MSPNet attention map.
+- **PePNet · TIP** — [Momo](https://modelscope.cn/datasets/shark3/momo) sample P002S003A022R016 with its pose annotation, not a model prediction. [Figure 3](https://ieeexplore.ieee.org/abstract/document/11623406/) provides three more scans at 10, 20 and 25 m. Brightness and editorial corner marks help locate each person.
+- **Superman · CVPR** — [Supplementary Figures S2 and S4](https://arxiv.org/pdf/2602.02401#page=13). Paired observations and estimated poses, then the published motion in-betweening example.
+- **MP1 · AAAI** — [Robustness to Clutter and Lighting](https://mp1-2254.github.io/). Two cropped dual-arm experiments at approximately 2.45× and 2.8× speed.
+- **ACTIVE · ICCV** — The [Waving examples](https://wangzy01.github.io/ACTIVE/) are aligned by action duration, not sensor timestamps. Nighttime observations come from [Figure 2](https://arxiv.org/pdf/2507.22522#page=4).
+- **UST-SSM · ICCV** — [MSR-Action3D](https://github.com/wangzy01/UST-SSM) sample a15_s01_e01_sdepth at three time offsets. [Figure 5](https://arxiv.org/pdf/2508.14604#page=8) provides the SYNTHIA input and prediction pairs, cropped consistently with slightly enlarged points.
+- **ClickDiff · ACM MM** — [Project results](https://github.com/wangzy01/ClickDiff/blob/HEAD/assets/append2_00.png) showing generated grasp poses and contact maps for five everyday objects.
+
+Lato is bundled under the [SIL Open Font License](Lato-OFL.txt).
+
+## Earlier homepage assets
+
+The following notes refer to the original static figures and earlier video edits, not the current previews.
 
 ## JIGAR and ContAff (2027)
 
